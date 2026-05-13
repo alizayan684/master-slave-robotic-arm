@@ -3,6 +3,16 @@
 
   <xacro:property name="PI" value="3.141592653589793"/>
 
+  <!-- World link (fixed reference) -->
+  <link name="world"/>
+
+  <!-- Fixed joint connecting world to base_link -->
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
   <!-- ########## Robot Base ########## -->
   <link name="base_link">
     <visual>
@@ -248,10 +258,24 @@
       <parameters>$(find zayan)/config/arm_3dof_controllers.yaml</parameters>
     </plugin>
   </gazebo>
-  <gazebo reference="link1"><material>Gazebo/Red</material></gazebo>
-  <gazebo reference="link2"><material>Gazebo/Green</material></gazebo>
-  <gazebo reference="link3"><material>Gazebo/Blue</material></gazebo>
-  <gazebo reference="gripper_base"><material>Gazebo/Grey</material></gazebo>
-  <gazebo reference="finger"><material>Gazebo/Yellow</material></gazebo>
-  <gazebo reference="fixed_finger"><material>Gazebo/Yellow</material></gazebo>
+  
+  <!-- Link materials -->
+  <gazebo reference="link1">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  <gazebo reference="link2">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  <gazebo reference="link3">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo reference="gripper_base">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="finger">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="fixed_finger">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
 </robot>
