@@ -113,7 +113,7 @@ Visualization Manager:
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_link
+    Fixed Frame: world
     Frame Rate: 30
   Name: root
   Tools:
@@ -141,7 +141,7 @@ Visualization Manager:
       Name: Current View
       Near Clip Distance: 0.009999999776482582
       Pitch: 1.3753976821899414
-      Target Frame: base_link
+      Target Frame: world
       Value: Orbit (rviz_default_plugins)
       Yaw: 1.2253979444503784
     Saved: ~
